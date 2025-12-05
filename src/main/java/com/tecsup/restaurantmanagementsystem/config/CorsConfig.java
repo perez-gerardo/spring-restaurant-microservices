@@ -6,6 +6,8 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.filter.CorsFilter;
 
+import java.util.Arrays;
+
 @Configuration
 public class CorsConfig {
     
@@ -15,12 +17,14 @@ public class CorsConfig {
         CorsConfiguration config = new CorsConfiguration();
         
         // Permitir origen específico del frontend Astro
-        config.addAllowedOrigin("http://localhost:4321");
-        config.addAllowedHeader("*");
-        config.addAllowedMethod("*");
+        config.setAllowedOrigins(Arrays.asList("http://localhost:4321"));
+        config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS", "PATCH"));
+        config.setAllowedHeaders(Arrays.asList("*"));
         config.setAllowCredentials(true); // Permitir cookies
+        config.setMaxAge(3600L);
         
-        source.registerCorsConfiguration("/api/**", config);
+        // Aplicar a todas las rutas
+        source.registerCorsConfiguration("/**", config);
         return new CorsFilter(source);
     }
 }

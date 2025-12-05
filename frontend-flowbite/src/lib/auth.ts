@@ -33,11 +33,12 @@ export async function getCurrentUser(): Promise<User | null> {
     if (savedUsername) {
       const responseWithUsername = await fetch(`http://localhost:8081/api/auth/user?username=${savedUsername}`, {
         method: 'GET',
+        credentials: 'include',
         headers: {
           'Content-Type': 'application/json',
         },
       });
-      
+
       if (responseWithUsername.ok) {
         const user = await responseWithUsername.json();
         cachedUser = user;

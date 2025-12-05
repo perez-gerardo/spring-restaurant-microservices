@@ -18,12 +18,26 @@ const insumos = await fetchInsumos();
 let insumosStockBajo = [];
 
 try {
-	const response = await fetch(`${API_URL}/insumos/stock-bajo`);
+	// Usar el microservicio de inventario
+	const response = await fetch(`http://localhost:8083/api/inventory/insumos/stock-bajo`, {
+		credentials: 'include'
+	});
 	if (response.ok) {
 		insumosStockBajo = await response.json();
 	}
 } catch (error) {
 	console.error('Error fetching insumos stock bajo:', error);
+	// Fallback al backend principal
+	try {
+		const fallbackResponse = await fetch(`${API_URL}/insumos/stock-bajo`, {
+			credentials: 'include'
+		});
+		if (fallbackResponse.ok) {
+			insumosStockBajo = await fallbackResponse.json();
+		}
+	} catch (fallbackError) {
+		console.error('Error en fallback:', fallbackError);
+	}
 }
 ---
 
@@ -93,7 +107,7 @@ try {
 							? 'bg-red-50 dark:bg-red-900/20 border-b dark:border-gray-700 hover:bg-red-100 dark:hover:bg-red-900/30' 
 							: 'bg-white border-b dark:bg-gray-800 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600';
 						return (
-							<tr class={rowClass}>
+							<tr class={rowClass} key={insumo.idInsumo}>
 								<td class="px-6 py-4">{insumo.idInsumo}</td>
 								<td class="px-6 py-4 font-medium">{insumo.nombre}</td>
 								<td class="px-6 py-4">{insumo.unidadMedida}</td>

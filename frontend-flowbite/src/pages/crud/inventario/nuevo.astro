@@ -148,7 +148,9 @@ import LayoutSidebar from '../../../app/LayoutSidebar.astro';
 		};
 
 		try {
-			const response = await fetch('http://localhost:8081/api/insumos', {
+			// Usar el microservicio de inventario
+			const response = await fetch('http://localhost:8083/api/inventory/insumos', {
+				credentials: 'include',
 				method: 'POST',
 				headers: {
 					'Content-Type': 'application/json',
